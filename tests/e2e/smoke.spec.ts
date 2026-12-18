@@ -42,6 +42,10 @@ test('core end-to-end flow: load broken demo, verify patches, inspect screen-rea
   await expect(
     page.getByRole('heading', { name: /Measured Benchmark & Verification Report/i }),
   ).toBeVisible();
-  await expect(page.getByText(/Ground-Truth Mutation Corpus/i)).toBeVisible();
-  await expect(page.getByText(/Agreement with axe-core/i)).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /Ground-Truth Mutation Corpus/i }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /Agreement with axe-core/i }),
+  ).toBeVisible();
 });
