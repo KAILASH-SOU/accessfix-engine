@@ -1,0 +1,50 @@
+{
+  "name": "accessfix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Finds common, machine-detectable web accessibility barriers, generates minimal source patches, verifies every fix, and shows what a screen reader hears.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "bench": "tsx bench/run-bench.ts",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "css-tree": "^3.1.0",
+    "lucide-react": "^0.487.0",
+    "next": "^15.3.0",
+    "parse5": "^7.2.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/css-tree": "^2.3.10",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "axe-core": "^4.10.3",
+    "eslint": "^9.23.0",
+    "eslint-config-next": "^15.3.0",
+    "jsdom": "^26.0.0",
+    "prettier": "^3.5.3",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}
