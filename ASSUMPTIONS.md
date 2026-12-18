@@ -1,0 +1,12 @@
+# Assumptions
+
+Every judgment call made when a detail was ambiguous is recorded here so judges, interviewers, and reviewers can trace why the system behaves as it does.
+
+1. **Clock & deadline**: Planning is anchored to the local clock confirmed at intake (`18 Dec 2026, 18:57 IST`) against the `19 Dec 2026, 03:30 AM IST` deadline, with hard feature freeze at `01:30 AM IST` (deadline − 2h) and submission target at `02:30 AM IST` (deadline − 1h).
+2. **Node runtime target**: CI and Vercel target Node 20 (`engines.node >= 20`, `.nvmrc = 20`); local development uses Node 25.9.0 with strict ESM/TypeScript compatibility.
+3. **Static HTML scope**: AccessFix analyzes static HTML documents and snippets (plus inline `style` attributes and `<style>` blocks). It intentionally does not execute untrusted JavaScript or fetch external assets unless the user explicitly invokes the SSRF-guarded URL fetcher.
+4. **HTML snippets vs. full documents**: Users may paste either a full `<!doctype html><html>...</html>` page or a partial snippet (e.g., a `<section>`). Rules `html-lang` and `document-title` only fire when the input appears to be a full HTML document (contains `<html` or `<!doctype` or `<head`), avoiding noisy false positives on small component snippets while always catching full-page issues.
+5. **Default root background for contrast**: When resolving background color up the DOM ancestor chain, if no ancestor specifies an opaque background, gradient, image, or unresolvable expression, we assume the standard browser default white canvas (`#ffffff`), matching W3C/browser defaults and `axe-core` behavior. Any `var(...)`, `url(...)`, `linear-gradient(...)`, or unknown CSS token immediately yields `status: "unresolvable"` ("could not determine") rather than guessing.
+6. **Large text threshold**: Follows WCAG 2.x definitions — `>= 24px` (`18pt`) normal weight, or `>= 18.66px` (`14pt`) bold (`font-weight >= 700` or `bold`, or inside `<h1>`/`<h2>` with default browser bold sizing when font size isn't overridden below threshold).
+7. **Zero persistence**: No database, no cookies, no server-side storage of HTML, and no user HTML in logs. Rate limiting uses an in-memory sliding window per instance (appropriate for stateless serverless/demo scale; documented as a trade-off in `DECISIONS.md`).
+8. **Offline-safe demo mode**: `DEMO_MODE=true` is the default so the app and one-click sample pages work reliably with zero external API keys or network calls.
