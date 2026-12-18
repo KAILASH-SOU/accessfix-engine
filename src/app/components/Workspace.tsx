@@ -14,6 +14,7 @@ import {
   Volume2,
   Eye,
   ListChecks,
+  Globe,
 } from 'lucide-react';
 import { useState, type KeyboardEvent } from 'react';
 import type { Report } from '@/engine/types';
@@ -38,6 +39,8 @@ const TABS: Array<{ id: TabId; label: string }> = [
 
 export function Workspace({ samples }: WorkspaceProps) {
   const [html, setHtml] = useState<string>(samples[0]?.html ?? '');
+  const [urlInput, setUrlInput] = useState<string>('');
+  const [fetchingUrl, setFetchingUrl] = useState<boolean>(false);
   const [applySuggested, setApplySuggested] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -91,6 +94,39 @@ export function Workspace({ samples }: WorkspaceProps) {
     setHtml(sample.html);
     setError(null);
     void runAnalysis(sample.html);
+  };
+
+  const fetchFromUrl = async () => {
+    const trimmed = urlInput.trim();
+    if (!trimmed) {
+      setError('Enter a public http:// or https:// URL to fetch.');
+      return;
+    }
+    setFetchingUrl(true);
+    setError(null);
+    setStatusMessage('Fetching public page through SSRF-safe proxy...');
+    try {
+      const response = await fetch('/api/fetch-url', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: trimmed }),
+      });
+      const data = (await response.json()) as { html?: string; error?: string };
+      if (!response.ok || !data.html) {
+        const msg = data.error ?? 'Could not fetch that URL.';
+        setError(msg);
+        setStatusMessage(`URL fetch failed: ${msg}`);
+        return;
+      }
+      setHtml(data.html);
+      await runAnalysis(data.html);
+    } catch {
+      const msg = 'Network error while fetching the URL.';
+      setError(msg);
+      setStatusMessage(msg);
+    } finally {
+      setFetchingUrl(false);
+    }
   };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
@@ -161,9 +197,60 @@ export function Workspace({ samples }: WorkspaceProps) {
           <label htmlFor="html-input" id="editor-heading" className="text-base font-bold text-slate-900">
             Page HTML
           </label>
-          <span className="text-xs font-medium text-slate-600">
-            {kbSize} KB / 200 KB max · Processed in memory, never stored
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-xs font-medium text-slate-600">
+              {kbSize} KB / 200 KB max · Processed in memory, never stored
+            </span>
+            {html.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setHtml('');
+                  setReport(null);
+                  setError(null);
+                  setStatusMessage('Editor cleared.');
+                }}
+                className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Optional SSRF-safe public URL loader */}
+        <div className="mb-4 flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:flex-row sm:items-end">
+          <div className="flex-1">
+            <label htmlFor="url-input" className="block text-xs font-bold text-slate-800">
+              Or fetch HTML from a public URL (SSRF-guarded, http/https only)
+            </label>
+            <input
+              id="url-input"
+              type="url"
+              value={urlInput}
+              onChange={(e) => setUrlInput(e.target.value)}
+              placeholder="https://example.org"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => void fetchFromUrl()}
+            disabled={fetchingUrl || loading}
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-900 hover:bg-slate-100 disabled:opacity-60"
+          >
+            {fetchingUrl ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                Fetching...
+              </>
+            ) : (
+              <>
+                <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                Fetch &amp; Analyze
+              </>
+            )}
+          </button>
         </div>
 
         <textarea
@@ -223,6 +310,35 @@ export function Workspace({ samples }: WorkspaceProps) {
           </div>
         )}
       </section>
+
+      {/* Ready / Empty guidance state before first run */}
+      {!report && !loading && (
+        <section
+          aria-labelledby="how-it-works-heading"
+          className="rounded-2xl border border-dashed border-slate-300 bg-white p-5 sm:p-6"
+        >
+          <h2 id="how-it-works-heading" className="text-base font-bold text-slate-900">
+            What happens when you click &ldquo;Analyze &amp; Fix HTML&rdquo;
+          </h2>
+          <ol className="mt-3 grid grid-cols-1 gap-3 text-sm text-slate-700 md:grid-cols-3">
+            <li className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <strong className="block text-slate-900">1. Exact static inspection</strong>
+              Parses your HTML with <code className="font-mono text-xs">parse5</code> and computes
+              accessible names, contrast ratios, heading order, and keyboard focusability.
+            </li>
+            <li className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <strong className="block text-slate-900">2. Minimal verified patch</strong>
+              Generates character-offset edits leaving every unrelated line byte-identical, then
+              re-parses to confirm zero regressions.
+            </li>
+            <li className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <strong className="block text-slate-900">3. Screen reader preview</strong>
+              Shows side-by-side what a blind or low-vision visitor hears before and after patching,
+              with clear SAFE vs. SUGGESTED review labels.
+            </li>
+          </ol>
+        </section>
+      )}
 
       {/* Results section */}
       {report && (
