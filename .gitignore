@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Testing & coverage
+coverage/
+playwright-report/
+test-results/
+
+# Local environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# OS & editor artifacts
+.DS_Store
+*.log
+*.tsbuildinfo
+.vercel
