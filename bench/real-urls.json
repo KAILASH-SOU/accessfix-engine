@@ -1,0 +1,26 @@
+[
+  {
+    "label": "W3C BAD Demo — Inaccessible Home (Before)",
+    "url": "https://www.w3.org/WAI/demos/bad/before/home.html"
+  },
+  {
+    "label": "W3C BAD Demo — Accessible Home (After)",
+    "url": "https://www.w3.org/WAI/demos/bad/after/home.html"
+  },
+  {
+    "label": "W3C BAD Demo — Inaccessible News (Before)",
+    "url": "https://www.w3.org/WAI/demos/bad/before/news.html"
+  },
+  {
+    "label": "W3C BAD Demo — Accessible News (After)",
+    "url": "https://www.w3.org/WAI/demos/bad/after/news.html"
+  },
+  {
+    "label": "W3C BAD Demo — Inaccessible Survey (Before)",
+    "url": "https://www.w3.org/WAI/demos/bad/before/survey.html"
+  },
+  {
+    "label": "W3C BAD Demo — Accessible Survey (After)",
+    "url": "https://www.w3.org/WAI/demos/bad/after/survey.html"
+  }
+]

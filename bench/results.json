@@ -1,0 +1,613 @@
+{
+  "generatedAt": "2026-12-18T14:09:18.408Z",
+  "nodeVersion": "v25.9.0",
+  "mutationCorpus": {
+    "cleanPagesCount": 5,
+    "cleanPagesViolations": 0,
+    "mutatedCasesCount": 50,
+    "totalInjected": 90,
+    "totalDetected": 90,
+    "overallRecallPct": 100,
+    "totalFixesApplied": 90,
+    "totalFixesVerified": 90,
+    "overallVerifiedPct": 100,
+    "totalRegressions": 0,
+    "idempotentCases": 50,
+    "idempotencyPct": 100,
+    "avgMsPerPage": 1.69,
+    "medianMsPerPage": 1.59,
+    "perRule": [
+      {
+        "ruleId": "img-alt",
+        "injected": 10,
+        "detected": 10,
+        "recallPct": 100,
+        "fixesApplied": 10,
+        "fixesVerified": 10,
+        "verifiedPct": 100
+      },
+      {
+        "ruleId": "control-name",
+        "injected": 10,
+        "detected": 10,
+        "recallPct": 100,
+        "fixesApplied": 10,
+        "fixesVerified": 10,
+        "verifiedPct": 100
+      },
+      {
+        "ruleId": "color-contrast",
+        "injected": 10,
+        "detected": 10,
+        "recallPct": 100,
+        "fixesApplied": 10,
+        "fixesVerified": 10,
+        "verifiedPct": 100
+      },
+      {
+        "ruleId": "heading-order",
+        "injected": 10,
+        "detected": 10,
+        "recallPct": 100,
+        "fixesApplied": 10,
+        "fixesVerified": 10,
+        "verifiedPct": 100
+      },
+      {
+        "ruleId": "html-lang",
+        "injected": 10,
+        "detected": 10,
+        "recallPct": 100,
+        "fixesApplied": 10,
+        "fixesVerified": 10,
+        "verifiedPct": 100
+      },
+      {
+        "ruleId": "document-title",
+        "injected": 10,
+        "detected": 10,
+        "recallPct": 100,
+        "fixesApplied": 10,
+        "fixesVerified": 10,
+        "verifiedPct": 100
+      },
+      {
+        "ruleId": "positive-tabindex",
+        "injected": 10,
+        "detected": 10,
+        "recallPct": 100,
+        "fixesApplied": 10,
+        "fixesVerified": 10,
+        "verifiedPct": 100
+      },
+      {
+        "ruleId": "landmark-main",
+        "injected": 10,
+        "detected": 10,
+        "recallPct": 100,
+        "fixesApplied": 10,
+        "fixesVerified": 10,
+        "verifiedPct": 100
+      },
+      {
+        "ruleId": "generic-link-text",
+        "injected": 10,
+        "detected": 10,
+        "recallPct": 100,
+        "fixesApplied": 10,
+        "fixesVerified": 10,
+        "verifiedPct": 100
+      }
+    ]
+  },
+  "axeAgreement": {
+    "pagesAttempted": 6,
+    "pagesMeasured": 6,
+    "totalRuleChecks": 42,
+    "presenceAgreementCount": 36,
+    "presenceAgreementPct": 85.7,
+    "exactCountAgreementCount": 33,
+    "exactCountAgreementPct": 78.6,
+    "note": "Measures agreement with axe-core in jsdom on mapped static HTML rules — NOT ground-truth accuracy. Color contrast is measured in the mutation corpus because jsdom does not compute CSS rendering for axe-core color-contrast.",
+    "pages": [
+      {
+        "label": "W3C BAD Demo — Inaccessible Home (Before)",
+        "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+        "status": "ok",
+        "bytes": 24068,
+        "accessfixMs": 69.1,
+        "comparisons": [
+          {
+            "accessfixRule": "img-alt",
+            "axeRules": [
+              "image-alt"
+            ],
+            "accessfixCount": 33,
+            "axeCount": 33,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "control-name",
+            "axeRules": [
+              "button-name",
+              "link-name",
+              "label"
+            ],
+            "accessfixCount": 8,
+            "axeCount": 7,
+            "presenceAgrees": true,
+            "exactCountAgrees": false
+          },
+          {
+            "accessfixRule": "html-lang",
+            "axeRules": [
+              "html-has-lang"
+            ],
+            "accessfixCount": 1,
+            "axeCount": 1,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "document-title",
+            "axeRules": [
+              "document-title"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "positive-tabindex",
+            "axeRules": [
+              "tabindex"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "heading-order",
+            "axeRules": [
+              "heading-order",
+              "page-has-heading-one"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "landmark-main",
+            "axeRules": [
+              "landmark-one-main"
+            ],
+            "accessfixCount": 1,
+            "axeCount": 0,
+            "presenceAgrees": false,
+            "exactCountAgrees": false
+          }
+        ]
+      },
+      {
+        "label": "W3C BAD Demo — Accessible Home (After)",
+        "url": "https://www.w3.org/WAI/demos/bad/after/home.html",
+        "status": "ok",
+        "bytes": 11613,
+        "accessfixMs": 27.54,
+        "comparisons": [
+          {
+            "accessfixRule": "img-alt",
+            "axeRules": [
+              "image-alt"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "control-name",
+            "axeRules": [
+              "button-name",
+              "link-name",
+              "label"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "html-lang",
+            "axeRules": [
+              "html-has-lang"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "document-title",
+            "axeRules": [
+              "document-title"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "positive-tabindex",
+            "axeRules": [
+              "tabindex"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "heading-order",
+            "axeRules": [
+              "heading-order",
+              "page-has-heading-one"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "landmark-main",
+            "axeRules": [
+              "landmark-one-main"
+            ],
+            "accessfixCount": 1,
+            "axeCount": 0,
+            "presenceAgrees": false,
+            "exactCountAgrees": false
+          }
+        ]
+      },
+      {
+        "label": "W3C BAD Demo — Inaccessible News (Before)",
+        "url": "https://www.w3.org/WAI/demos/bad/before/news.html",
+        "status": "ok",
+        "bytes": 24214,
+        "accessfixMs": 59.22,
+        "comparisons": [
+          {
+            "accessfixRule": "img-alt",
+            "axeRules": [
+              "image-alt"
+            ],
+            "accessfixCount": 39,
+            "axeCount": 39,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "control-name",
+            "axeRules": [
+              "button-name",
+              "link-name",
+              "label"
+            ],
+            "accessfixCount": 5,
+            "axeCount": 4,
+            "presenceAgrees": true,
+            "exactCountAgrees": false
+          },
+          {
+            "accessfixRule": "html-lang",
+            "axeRules": [
+              "html-has-lang"
+            ],
+            "accessfixCount": 1,
+            "axeCount": 1,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "document-title",
+            "axeRules": [
+              "document-title"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "positive-tabindex",
+            "axeRules": [
+              "tabindex"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "heading-order",
+            "axeRules": [
+              "heading-order",
+              "page-has-heading-one"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "landmark-main",
+            "axeRules": [
+              "landmark-one-main"
+            ],
+            "accessfixCount": 1,
+            "axeCount": 0,
+            "presenceAgrees": false,
+            "exactCountAgrees": false
+          }
+        ]
+      },
+      {
+        "label": "W3C BAD Demo — Accessible News (After)",
+        "url": "https://www.w3.org/WAI/demos/bad/after/news.html",
+        "status": "ok",
+        "bytes": 13831,
+        "accessfixMs": 40.18,
+        "comparisons": [
+          {
+            "accessfixRule": "img-alt",
+            "axeRules": [
+              "image-alt"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "control-name",
+            "axeRules": [
+              "button-name",
+              "link-name",
+              "label"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "html-lang",
+            "axeRules": [
+              "html-has-lang"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "document-title",
+            "axeRules": [
+              "document-title"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "positive-tabindex",
+            "axeRules": [
+              "tabindex"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "heading-order",
+            "axeRules": [
+              "heading-order",
+              "page-has-heading-one"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "landmark-main",
+            "axeRules": [
+              "landmark-one-main"
+            ],
+            "accessfixCount": 1,
+            "axeCount": 0,
+            "presenceAgrees": false,
+            "exactCountAgrees": false
+          }
+        ]
+      },
+      {
+        "label": "W3C BAD Demo — Inaccessible Survey (Before)",
+        "url": "https://www.w3.org/WAI/demos/bad/before/survey.html",
+        "status": "ok",
+        "bytes": 41622,
+        "accessfixMs": 141.91,
+        "comparisons": [
+          {
+            "accessfixRule": "img-alt",
+            "axeRules": [
+              "image-alt"
+            ],
+            "accessfixCount": 24,
+            "axeCount": 24,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "control-name",
+            "axeRules": [
+              "button-name",
+              "link-name",
+              "label"
+            ],
+            "accessfixCount": 17,
+            "axeCount": 15,
+            "presenceAgrees": true,
+            "exactCountAgrees": false
+          },
+          {
+            "accessfixRule": "html-lang",
+            "axeRules": [
+              "html-has-lang"
+            ],
+            "accessfixCount": 1,
+            "axeCount": 1,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "document-title",
+            "axeRules": [
+              "document-title"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "positive-tabindex",
+            "axeRules": [
+              "tabindex"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "heading-order",
+            "axeRules": [
+              "heading-order",
+              "page-has-heading-one"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "landmark-main",
+            "axeRules": [
+              "landmark-one-main"
+            ],
+            "accessfixCount": 1,
+            "axeCount": 0,
+            "presenceAgrees": false,
+            "exactCountAgrees": false
+          }
+        ]
+      },
+      {
+        "label": "W3C BAD Demo — Accessible Survey (After)",
+        "url": "https://www.w3.org/WAI/demos/bad/after/survey.html",
+        "status": "ok",
+        "bytes": 28563,
+        "accessfixMs": 41.84,
+        "comparisons": [
+          {
+            "accessfixRule": "img-alt",
+            "axeRules": [
+              "image-alt"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "control-name",
+            "axeRules": [
+              "button-name",
+              "link-name",
+              "label"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "html-lang",
+            "axeRules": [
+              "html-has-lang"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "document-title",
+            "axeRules": [
+              "document-title"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "positive-tabindex",
+            "axeRules": [
+              "tabindex"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "heading-order",
+            "axeRules": [
+              "heading-order",
+              "page-has-heading-one"
+            ],
+            "accessfixCount": 0,
+            "axeCount": 0,
+            "presenceAgrees": true,
+            "exactCountAgrees": true
+          },
+          {
+            "accessfixRule": "landmark-main",
+            "axeRules": [
+              "landmark-one-main"
+            ],
+            "accessfixCount": 1,
+            "axeCount": 0,
+            "presenceAgrees": false,
+            "exactCountAgrees": false
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Analyzes static HTML plus inline style attributes and <style> blocks only; external linked CSS stylesheets and JavaScript-rendered DOM updates are not executed.",
+    "Simple CSS selectors (tag, .class, #id, compound) and ancestor inheritance are resolved; gradients, background images, and CSS custom properties (var()) are reported honestly as \"could not determine\".",
+    "Automated checks cover only machine-detectable barriers and never certify full WCAG compliance; human screen-reader and keyboard testing remain essential.",
+    "Real-page HTML is fetched transiently during bench execution and is never committed to this repository."
+  ]
+}
