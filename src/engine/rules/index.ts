@@ -5,8 +5,23 @@
  * and register it here without editing pipeline, patcher, or verifier logic.
  */
 
+import { colorContrastRule } from './color-contrast';
 import { controlNameRule } from './control-name';
+import { documentTitleRule } from './document-title';
+import { headingOrderRule } from './heading-order';
+import { htmlLangRule } from './html-lang';
 import { imgAltRule } from './img-alt';
+import { positiveTabindexRule } from './positive-tabindex';
 import type { Rule } from './rule';
 
-export const DEFAULT_RULES: Rule[] = [imgAltRule, controlNameRule];
+export const MUST_RULES: Rule[] = [
+  imgAltRule,
+  controlNameRule,
+  colorContrastRule,
+  headingOrderRule,
+  htmlLangRule,
+  documentTitleRule,
+  positiveTabindexRule,
+];
+
+export const DEFAULT_RULES: Rule[] = [...MUST_RULES];

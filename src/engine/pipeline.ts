@@ -6,6 +6,7 @@
  */
 
 import { buildA11yTree } from './a11y-tree';
+import { buildCssIndex } from './css/resolver';
 import { parseHtmlDocument } from './parse';
 import { applyPatches } from './patch';
 import type { Rule, RuleContext } from './rules/rule';
@@ -32,7 +33,8 @@ export function runEngine(rawHtml: string, options: EngineOptions): Report {
   // Stage 1: Parse HTML with exact parse5 source offsets
   const beforeDoc = parseHtmlDocument(rawHtml);
 
-  // Stage 2: Build semantic Accessibility Tree (using W3C AccName subset)
+  // Stage 2: Build CSS index + semantic Accessibility Tree (using W3C AccName subset)
+  const beforeCssIndex = buildCssIndex(beforeDoc);
   const beforeTree = buildA11yTree(beforeDoc);
 
   // Stage 3 & 4: Execute rules and collect planned fixes
@@ -44,6 +46,7 @@ export function runEngine(rawHtml: string, options: EngineOptions): Report {
   const ruleCtx: RuleContext = {
     doc: beforeDoc,
     a11yTree: beforeTree,
+    cssIndex: beforeCssIndex,
     altTextHints: altHintMap,
   };
 

@@ -7,6 +7,7 @@
  */
 
 import { buildA11yTree, type A11yTree } from './a11y-tree';
+import { buildCssIndex } from './css/resolver';
 import { parseHtmlDocument, type ParsedDocument } from './parse';
 import { applyPatches } from './patch';
 import type { Rule, RuleContext } from './rules/rule';
@@ -37,6 +38,7 @@ function runRulesOnly(
   const ctx: RuleContext = {
     doc,
     a11yTree: tree,
+    cssIndex: buildCssIndex(doc),
     altTextHints,
   };
   const violations: Violation[] = [];

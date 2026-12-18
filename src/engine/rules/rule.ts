@@ -6,12 +6,14 @@
  */
 
 import type { A11yTree } from '../a11y-tree';
+import type { CssIndex } from '../css/resolver';
 import type { ParsedDocument } from '../parse';
 import type { AltTextHint, PlannedFix, RuleId, Violation } from '../types';
 
 export interface RuleContext {
   doc: ParsedDocument;
   a11yTree: A11yTree;
+  cssIndex: CssIndex;
   altTextHints: Map<string, AltTextHint>;
 }
 
