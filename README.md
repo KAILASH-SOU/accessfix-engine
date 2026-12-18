@@ -64,8 +64,8 @@ All numbers below are measured directly by [`bench/run-bench.ts`](bench/run-benc
 **Prerequisites:** Node.js 20+ and npm.
 
 ```bash
-git clone <your-repo-url>
-cd accessfix
+git clone https://github.com/KAILASH-SOU/accessfix-engine.git
+cd accessfix-engine
 cp .env.example .env.local
 npm install
 npm run dev
